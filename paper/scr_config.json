@@ -1,0 +1,16 @@
+{
+  "main_p": 0.45,
+  "shadow_p": 0.0,
+  "veto": 0.9,
+  "note": "14 Dec 2026 v3.3: MAIN = confidence >= 0.45 AND order book with conviction |book| >= 0.3 (book_mode abs; 'side' = on our side) -> live today 15 trades 67% win +Rs 170; up to main_max parallel; take +1% at once, stop 1%, 15 min; SHADOW = every trigger; QUALITY board = shadow trades passing the MAIN filter. All live.",
+  "min_cr": 1.0,
+  "tp_pct": 1.0,
+  "stop_pct": 1.0,
+  "trail": false,
+  "max_min": 15,
+  "book_min": 0.3,
+  "main_max": 4,
+  "book_mode": "abs",
+  "entries_until": "15:15",
+  "flat_at": "15:19"
+}

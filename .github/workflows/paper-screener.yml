@@ -1,0 +1,78 @@
+# PAPER ONLY - whole-market screener-trader. No orders are ever sent: the Upstox token is a READ-ONLY analytics token
+# and the code has no order functions (tests/test_no_orders.py runs first).
+# Two back-to-back jobs per market day (GitHub allows 6 h per job): part1 ~08:45 -> 14:30 IST, part2 14:30 -> 15:21 IST.
+# Open paper positions and minute bars are handed over between the jobs; results are committed to results/<day>/.
+name: paper-screener
+on:
+  schedule:
+    - cron: "15 3 * * 1-5"        # 08:45 IST, Mon-Fri (GitHub may start it a few minutes late)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: paper-screener
+  cancel-in-progress: false
+env:
+  PYTHONIOENCODING: utf-8
+  PYTHONWARNINGS: ignore
+  SCR_CLOCK: "0"
+  TZ: Asia/Kolkata
+jobs:
+  part1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: safety check - no order code
+        run: python -c "import sys; sys.path.insert(0,'tests'); import test_no_orders as t; t.test_no_order_code(); print('no order code: OK')"
+      - name: trade until 14:30 IST (paper)
+        env:
+          UPSTOX_TOKEN: ${{ secrets.UPSTOX_TOKEN }}
+          SCR_STOP: "14:30"
+        run: python -u scr_bot.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: day-state
+          path: paper/
+          include-hidden-files: true
+          retention-days: 3
+  part2:
+    needs: part1
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: day-state
+          path: paper/
+      - name: trade until the close (paper)
+        env:
+          UPSTOX_TOKEN: ${{ secrets.UPSTOX_TOKEN }}
+        run: python -u scr_bot.py
+      - name: daily scorecard
+        run: python -u scr_nightly.py --scorecard-only
+      - name: commit the day's results
+        run: |
+          DAY=$(date +%F)
+          mkdir -p results/$DAY
+          for f in scr_trades.csv scr_events.log scr_state.json; do [ -f paper/$DAY/$f ] && cp paper/$DAY/$f results/$DAY/ || true; done
+          [ -f reports/scr_day_$DAY.txt ] && cp reports/scr_day_$DAY.txt results/$DAY/scorecard.txt || true
+          git config user.name "paper-screener-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add results reports/scr_daily.csv 2>/dev/null || git add results
+          git commit -m "paper results $DAY" || echo "nothing to commit"
+          git push || echo "push failed"

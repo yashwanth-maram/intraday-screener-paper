@@ -1,0 +1,4 @@
+# Stocks where Groww blocks intraday (MIS) or gives less than 5x. Kept BY HAND by the user (Master Prompt v2, 8.4).
+# One row per stock and period. max_leverage 0 = intraday blocked. Dates YYYY-MM-DD, both inclusive.
+# Example (delete the leading # to use):  ABCD,2026-12-01,2099-12-31,2,Groww shows 2x on 11 Dec 2026
+sym,from,to,max_leverage,note

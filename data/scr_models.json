@@ -1,0 +1,21 @@
+{
+  "feats": [
+    "r5",
+    "r1",
+    "r15",
+    "day_move",
+    "gap",
+    "vwap",
+    "from_high",
+    "from_low",
+    "rng1",
+    "vol_surge",
+    "vol5",
+    "tod",
+    "turn_cr",
+    "clv"
+  ],
+  "exit": "TP1S1: take +1% at once, stop -1%, 15 min",
+  "trained_on": "2026-11-13..2026-12-11, 11955 triggers",
+  "unseen_test": "7 days 3-11 Dec: FADE conf>=0.60 54 trades +Rs 43, one-at-a-time best side >=0.60 45 trades -Rs 5, 5/7 days +"
+}
