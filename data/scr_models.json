@@ -16,6 +16,7 @@
     "clv"
   ],
   "exit": "TP1S1: take +1% at once, stop -1%, 15 min",
-  "trained_on": "2026-11-13..2026-12-11, 11955 triggers",
-  "unseen_test": "7 days 3-11 Dec: FADE conf>=0.60 54 trades +Rs 43, one-at-a-time best side >=0.60 45 trades -Rs 5, 5/7 days +"
+  "trained_on": "2026-11-13..2026-12-14, 12691 triggers, 21 days",
+  "retrained": "2026-12-14 15:47",
+  "previous_models": "/home/runner/work/intraday-screener-paper/intraday-screener-paper/data/scr_models_bak/2026-12-14"
 }
