@@ -3,3 +3,6 @@ secrets/
 __pycache__/
 paper/20*/
 reports/scr_nightly.log
+data/m1/
+data/m1_recent.parquet
+data/scr_models_bak/

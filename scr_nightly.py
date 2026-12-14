@@ -73,10 +73,10 @@ def scorecard(day):
     log(f"{day}: scorecard written; " + "; ".join(f"{r['book']} {r['trades']} trades {r['win_pct']}% Rs {r['net_rs']:+}" for r in rows))
 
 
-def retrain(day):
+def retrain(day, wait=True):
     import lightgbm as lgb
     until = dt.datetime.now(IST).replace(hour=16, minute=20, second=0, microsecond=0)
-    while dt.datetime.now(IST) < until:
+    while wait and dt.datetime.now(IST) < until:
         time.sleep(30)
     log("rebuilding the trigger history (exit_study.py) ...")
     r = subprocess.run([sys.executable, "-u", str(ROOT / "exit_study.py")], cwd=ROOT, capture_output=True, text=True,

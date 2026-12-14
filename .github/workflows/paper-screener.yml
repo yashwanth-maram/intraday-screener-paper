@@ -28,6 +28,10 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: latest trigger history for the loss veto
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download model-data -p exit_study_rows.parquet -D data --clobber || echo "using the committed copy"
       - name: safety check - no order code
         run: |
           python -c "import sys; sys.path.insert(0,'tests'); import test_no_orders as t; t.test_no_order_code(); print('no order code OK')"
@@ -64,6 +68,10 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: latest trigger history for the loss veto
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download model-data -p exit_study_rows.parquet -D data --clobber || echo "using the committed copy"
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
