@@ -31,11 +31,20 @@ jobs:
       - name: safety check - no order code
         run: |
           python -c "import sys; sys.path.insert(0,'tests'); import test_no_orders as t; t.test_no_order_code(); print('no order code OK')"
-      - name: trade until 14:30 IST (paper)
+      - name: trade until 14:30 IST (paper), publish the live page every ~6 min
         env:
           UPSTOX_TOKEN: ${{ secrets.UPSTOX_TOKEN }}
           SCR_STOP: "14:30"
-        run: python -u scr_bot.py
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -u scr_bot.py &
+          BOT=$!
+          while kill -0 $BOT 2>/dev/null; do
+            for i in $(seq 36); do sleep 10; kill -0 $BOT 2>/dev/null || break; done
+            bash publish_live.sh || echo "publish skipped"
+          done
+          wait $BOT || true
+          bash publish_live.sh || echo "publish skipped"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -60,10 +69,19 @@ jobs:
         with:
           name: day-state
           path: paper/
-      - name: trade until the close (paper)
+      - name: trade until the close (paper), publish the live page every ~6 min
         env:
           UPSTOX_TOKEN: ${{ secrets.UPSTOX_TOKEN }}
-        run: python -u scr_bot.py
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -u scr_bot.py &
+          BOT=$!
+          while kill -0 $BOT 2>/dev/null; do
+            for i in $(seq 36); do sleep 10; kill -0 $BOT 2>/dev/null || break; done
+            bash publish_live.sh || echo "publish skipped"
+          done
+          wait $BOT || true
+          bash publish_live.sh || echo "publish skipped"
       - name: daily scorecard
         run: python -u scr_nightly.py --scorecard-only
       - name: commit the day's results
