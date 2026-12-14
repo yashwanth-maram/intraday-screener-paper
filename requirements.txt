@@ -3,3 +3,4 @@ numpy==2.5.4
 pyarrow==26.0.1
 lightgbm==4.7.0
 upstox-python-sdk==2.30.0
+scikit-learn==1.9.1

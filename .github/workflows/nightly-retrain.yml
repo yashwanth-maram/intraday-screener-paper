@@ -42,7 +42,9 @@ jobs:
           gh release upload model-data data/m1_recent.parquet data/exit_study_rows.parquet --clobber
           git config user.name "paper-screener-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/scr_follow.txt data/scr_fade.txt data/scr_models.json reports/exit_study.txt
+          for f in data/scr_follow.txt data/scr_fade.txt data/scr_models.json reports/exit_study.txt; do
+            [ -f "$f" ] && git add "$f"
+          done
           git commit -m "nightly retrain $(date +%F)" || echo "nothing to commit"
           git pull --rebase -q || true
           git push
