@@ -29,7 +29,8 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: safety check - no order code
-        run: python -c "import sys; sys.path.insert(0,'tests'); import test_no_orders as t; t.test_no_order_code(); print('no order code: OK')"
+        run: |
+          python -c "import sys; sys.path.insert(0,'tests'); import test_no_orders as t; t.test_no_order_code(); print('no order code OK')"
       - name: trade until 14:30 IST (paper)
         env:
           UPSTOX_TOKEN: ${{ secrets.UPSTOX_TOKEN }}
