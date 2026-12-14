@@ -1,0 +1,8 @@
+15:32:32 PAPER ONLY. v2: 2561 NSE EQ stocks, trigger = 1% in 5 min, scan every 10 s
+15:32:35 warming: today's bars for the 250 most-traded stocks
+15:33:55 warm-up done: 94,074 bars for 250 stocks
+15:33:55 HANDOVER at 14:30: 0 main + 0 shadow open trades saved for the next job
+15:34:18 PAPER ONLY. v2: 2561 NSE EQ stocks, trigger = 1% in 5 min, scan every 10 s
+15:34:18 RESTART: reloaded main 0 + shadow 0 open paper trades
+15:34:22 bars reloaded from cache for 250 stocks (no download)
+15:34:22 day finished
