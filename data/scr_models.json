@@ -17,6 +17,6 @@
   ],
   "exit": "TP1S1: take +1% at once, stop -1%, 15 min",
   "trained_on": "2026-11-13..2026-12-14, 12691 triggers, 21 days",
-  "retrained": "2026-12-14 15:47",
-  "previous_models": "/home/runner/work/intraday-screener-paper/intraday-screener-paper/data/scr_models_bak/2026-12-14"
+  "retrained": "2026-12-15 13:59",
+  "previous_models": "/home/runner/work/intraday-screener-paper/intraday-screener-paper/data/scr_models_bak/2026-12-15"
 }
