@@ -1,0 +1,3 @@
+data/*.txt -text
+*.parquet binary
+*.gz binary
