@@ -16,7 +16,7 @@
     "clv"
   ],
   "exit": "TP1S1: take +1% at once, stop -1%, 15 min",
-  "trained_on": "2026-11-13..2026-12-17, 13424 triggers, 22 days",
-  "retrained": "2026-12-17 22:43",
-  "previous_models": "/home/runner/work/intraday-screener-paper/intraday-screener-paper/data/scr_models_bak/2026-12-17"
+  "trained_on": "2026-11-13..2026-12-18, 14027 triggers, 23 days",
+  "retrained": "2026-12-18 22:14",
+  "previous_models": "/home/runner/work/intraday-screener-paper/intraday-screener-paper/data/scr_models_bak/2026-12-18"
 }
