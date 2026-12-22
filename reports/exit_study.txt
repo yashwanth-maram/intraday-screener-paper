@@ -1,43 +1,43 @@
-EXIT STUDY - trigger >= 1% in 5 min (live rule), 14,027 triggers, 713 stocks, 23 days 2026-11-13..2026-12-18; Rs 50,000, charges + 0.05% slippage per side
+EXIT STUDY - trigger >= 1% in 5 min (live rule), 14,917 triggers, 715 stocks, 24 days 2026-11-13..2026-12-22; Rs 50,000, charges + 0.05% slippage per side
 exit   | FOLLOW the move                        | FADE the move                         
-TRAIL  | win  35% avg Rs  -109 days+  0/23      | win  36% avg Rs  -118 days+  0/23     
-TP1    | win  36% avg Rs  -109 days+  0/23      | win  36% avg Rs  -120 days+  0/23     
-TP075  | win  40% avg Rs  -110 days+  0/23      | win  40% avg Rs  -121 days+  0/23     
-TP05   | win  44% avg Rs  -113 days+  0/23      | win  43% avg Rs  -121 days+  0/23     
-TP1S1  | win  38% avg Rs  -109 days+  0/23      | win  40% avg Rs  -121 days+  0/23     
-VOL    | win  36% avg Rs  -112 days+  0/23      | win  37% avg Rs  -119 days+  0/23     
+TRAIL  | win  35% avg Rs  -108 days+  0/24      | win  36% avg Rs  -118 days+  0/24     
+TP1    | win  36% avg Rs  -110 days+  0/24      | win  36% avg Rs  -121 days+  0/24     
+TP075  | win  40% avg Rs  -110 days+  0/24      | win  40% avg Rs  -121 days+  0/24     
+TP05   | win  44% avg Rs  -113 days+  0/24      | win  43% avg Rs  -122 days+  0/24     
+TP1S1  | win  38% avg Rs  -108 days+  0/24      | win  39% avg Rs  -122 days+  0/24     
+VOL    | win  36% avg Rs  -110 days+  0/24      | win  37% avg Rs  -119 days+  0/24     
 
-Best on average: FOLLOW with TRAIL (Rs -109/trade)
+Best on average: FOLLOW with TRAIL (Rs -108/trade)
 
 WHICH NUMBERS MATTER for F_TRAIL (quintiles of each number: [range] win% avg Rs; all days):
-  r5         [1..1] 33% -110  [1..1.1] 33% -113  [1.1..1.2] 34% -114  [1.2..1.4] 37% -95  [1.4..15] 37% -113
-  r1         [-1.5..0.16] 33% -123  [0.16..0.35] 34% -114  [0.35..0.58] 35% -115  [0.58..0.96] 36% -100  [0.96..15] 37% -92
-  r15        [-8..0.71] 34% -117  [0.71..1.1] 34% -100  [1.1..1.3] 35% -99  [1.3..1.8] 35% -110  [1.8..15] 36% -119
-  day_move   [-50..-1.2] 36% -110  [-1.2..0.61] 35% -93  [0.61..2] 35% -98  [2..3.9] 34% -111  [3.9..50] 35% -130
-  gap        [-49..-0.68] 36% -112  [-0.68..-0.14] 35% -103  [-0.14..0.21] 34% -104  [0.21..0.73] 35% -108  [0.73..49] 35% -115
-  vwap       [-8.2..0.3] 35% -112  [0.3..0.82] 34% -105  [0.83..1.2] 34% -107  [1.2..1.9] 35% -103  [1.9..10] 36% -118
-  from_high  [-18..-2.9] 34% -124  [-2.9..-1.7] 33% -119  [-1.7..-0.68] 35% -107  [-0.68..-0.15] 36% -103  [-0.15..0] 37% -91
-  from_low   [0..1.2] 31% -121  [1.2..2] 34% -98  [2..3] 35% -108  [3..5] 38% -89  [5..25] 36% -129
-  rng1       [0.053..0.19] 33% -93  [0.19..0.26] 34% -101  [0.26..0.34] 34% -109  [0.34..0.5] 36% -114  [0.5..2.4] 37% -128
-  vol_surge  [0..0.89] 33% -123  [0.89..2] 34% -125  [2..4.1] 37% -102  [4.1..10] 36% -97  [10..4.3e+03] 34% -97
-  vol5       [0.039..1] 35% -129  [1..1.6] 36% -107  [1.6..2.6] 36% -102  [2.6..4.4] 35% -104  [4.4..8.7e+02] 33% -103
-  tod        [15..30] 36% -118  [30..67] 36% -112  [67..1.4e+02] 36% -99  [1.4e+02..2.3e+02] 34% -101  [2.3e+02..3.4e+02] 33% -114
-  turn_cr    [1..5] 34% -106  [5..12] 35% -107  [12..27] 35% -101  [27..81] 35% -105  [81..1.8e+04] 36% -126
-  clv        [0..0.17] 33% -122  [0.17..0.54] 34% -120  [0.54..0.81] 35% -115  [0.81..0.94] 38% -86  [0.94..1] 35% -101
+  r5         [1..1.1] 33% -109  [1.1..1.1] 33% -114  [1.1..1.2] 34% -114  [1.2..1.4] 38% -94  [1.4..15] 37% -111
+  r1         [-2.2..0.16] 32% -123  [0.16..0.35] 34% -112  [0.35..0.58] 36% -114  [0.59..0.96] 36% -102  [0.96..15] 37% -90
+  r15        [-18..0.71] 34% -119  [0.71..1.1] 34% -101  [1.1..1.3] 35% -98  [1.3..1.8] 36% -107  [1.8..17] 37% -116
+  day_move   [-50..-1.3] 36% -113  [-1.3..0.6] 35% -93  [0.6..2] 35% -99  [2..4.1] 35% -109  [4.1..50] 35% -124
+  gap        [-49..-0.72] 36% -110  [-0.72..-0.14] 35% -103  [-0.14..0.23] 34% -107  [0.23..0.79] 36% -101  [0.79..49] 34% -117
+  vwap       [-8.2..0.3] 35% -114  [0.3..0.83] 34% -105  [0.83..1.3] 34% -107  [1.3..1.9] 35% -103  [1.9..12] 37% -112
+  from_high  [-23..-3] 34% -121  [-3..-1.8] 34% -115  [-1.8..-0.74] 34% -112  [-0.74..-0.16] 36% -103  [-0.16..0] 37% -89
+  from_low   [0..1.1] 32% -116  [1.1..1.9] 34% -97  [1.9..3] 34% -110  [3..4.9] 38% -90  [4.9..25] 36% -127
+  rng1       [0.05..0.19] 33% -90  [0.19..0.26] 34% -102  [0.26..0.34] 34% -108  [0.34..0.5] 36% -118  [0.5..3.2] 38% -124
+  vol_surge  [0..0.89] 33% -122  [0.89..2] 34% -125  [2..4.1] 37% -102  [4.1..10] 36% -98  [10..4.3e+03] 35% -94
+  vol5       [0.039..0.99] 35% -128  [0.99..1.6] 36% -107  [1.6..2.6] 35% -104  [2.6..4.4] 35% -99  [4.4..8.7e+02] 34% -102
+  tod        [15..30] 36% -118  [30..69] 36% -112  [69..1.4e+02] 36% -96  [1.4e+02..2.3e+02] 35% -101  [2.3e+02..3.4e+02] 33% -113
+  turn_cr    [1..5] 34% -106  [5..12] 35% -106  [12..27] 35% -98  [27..80] 35% -107  [80..1.8e+04] 36% -124
+  clv        [0..0.17] 34% -115  [0.17..0.53] 34% -122  [0.53..0.8] 34% -117  [0.8..0.94] 38% -88  [0.94..1] 35% -99
 
-MODEL ON UNSEEN DAYS 2026-12-08..2026-12-18 (4,623 triggers), exit TRAIL:
-  FOLLOW: AUC 0.527; importance: gap, rng1, from_high, vwap, turn_cr, r1
-    confidence >= 0.40:  1097 trades  precision  38%  avg Rs  -102  days+ 0/7  confusion TN 2336 FP 684 FN 1190 TP 413
-    confidence >= 0.45:   407 trades  precision  38%  avg Rs   -99  days+ 0/7  confusion TN 2766 FP 254 FN 1450 TP 153
-    confidence >= 0.50:    98 trades  precision  37%  avg Rs   -92  days+ 2/7  confusion TN 2958 FP 62 FN 1567 TP 36
-    confidence >= 0.55:    20 trades  precision  35%  avg Rs  -194  days+ 1/7  confusion TN 3007 FP 13 FN 1596 TP 7
-    confidence >= 0.60:     2 trades  precision  50%  avg Rs  -139  days+ 0/1  confusion TN 3019 FP 1 FN 1602 TP 1
-  FADE: AUC 0.538; importance: gap, rng1, tod, r1, vol5, r15
-    confidence >= 0.40:  1120 trades  precision  43%  avg Rs   -75  days+ 0/7  confusion TN 2291 FP 639 FN 1212 TP 481
-    confidence >= 0.45:   387 trades  precision  43%  avg Rs   -69  days+ 0/7  confusion TN 2708 FP 222 FN 1528 TP 165
-    confidence >= 0.50:   100 trades  precision  51%  avg Rs    -8  days+ 3/7  confusion TN 2881 FP 49 FN 1642 TP 51
-    confidence >= 0.55:    24 trades  precision  38%  avg Rs  -114  days+ 2/7  confusion TN 2915 FP 15 FN 1684 TP 9
-    confidence >= 0.60:     6 trades  precision  33%  avg Rs   -49  days+ 2/5  confusion TN 2926 FP 4 FN 1691 TP 2
-  ONE TRADE AT A TIME, best side, confidence >= 0.5: 82 trades, avg Rs -55, win 43%, total Rs -4,492, days+ 3/7
-  ONE TRADE AT A TIME, best side, confidence >= 0.55: 32 trades, avg Rs -180, win 31%, total Rs -5,773, days+ 1/7
-  ONE TRADE AT A TIME, best side, confidence >= 0.6: 6 trades, avg Rs +59, win 50%, total Rs +352, days+ 3/6
+MODEL ON UNSEEN DAYS 2026-12-09..2026-12-22 (4,878 triggers), exit TRAIL:
+  FOLLOW: AUC 0.521; importance: gap, day_move, turn_cr, r5, vwap, r1
+    confidence >= 0.40:  1129 trades  precision  37%  avg Rs  -111  days+ 0/7  confusion TN 2463 FP 713 FN 1286 TP 416
+    confidence >= 0.45:   411 trades  precision  40%  avg Rs   -84  days+ 0/7  confusion TN 2931 FP 245 FN 1536 TP 166
+    confidence >= 0.50:   133 trades  precision  39%  avg Rs   -97  days+ 2/7  confusion TN 3095 FP 81 FN 1650 TP 52
+    confidence >= 0.55:    30 trades  precision  47%  avg Rs    -1  days+ 4/7  confusion TN 3160 FP 16 FN 1688 TP 14
+    confidence >= 0.60:     4 trades  precision  25%  avg Rs  -301  days+ 0/2  confusion TN 3173 FP 3 FN 1701 TP 1
+  FADE: AUC 0.533; importance: gap, day_move, r15, r5, r1, vol5
+    confidence >= 0.40:  1190 trades  precision  41%  avg Rs   -84  days+ 0/7  confusion TN 2387 FP 703 FN 1301 TP 487
+    confidence >= 0.45:   413 trades  precision  43%  avg Rs   -58  days+ 1/7  confusion TN 2853 FP 237 FN 1612 TP 176
+    confidence >= 0.50:   125 trades  precision  41%  avg Rs   -76  days+ 1/7  confusion TN 3016 FP 74 FN 1737 TP 51
+    confidence >= 0.55:    35 trades  precision  54%  avg Rs   +29  days+ 4/7  confusion TN 3074 FP 16 FN 1769 TP 19
+    confidence >= 0.60:     6 trades  precision  50%  avg Rs  +174  days+ 3/4  confusion TN 3087 FP 3 FN 1785 TP 3
+  ONE TRADE AT A TIME, best side, confidence >= 0.5: 85 trades, avg Rs -77, win 40%, total Rs -6,571, days+ 2/7
+  ONE TRADE AT A TIME, best side, confidence >= 0.55: 41 trades, avg Rs +23, win 49%, total Rs +960, days+ 4/7
+  ONE TRADE AT A TIME, best side, confidence >= 0.6: 8 trades, avg Rs +96, win 50%, total Rs +766, days+ 3/5
